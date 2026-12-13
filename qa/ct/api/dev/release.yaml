@@ -1,0 +1,4 @@
+main:
+  container:
+    registry: ghcr.io/ponamaryovmv
+    version: release-2-102

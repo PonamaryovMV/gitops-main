@@ -18,6 +18,15 @@ jobs:
           for chart in $(find . -path ./.git -prune -o -name Chart.yaml -print | sort); do
             dir=$(dirname "$chart"); rel=${dir#./}
             IFS=/ read -r as fp svc env <<< "$rel"
+            if [ -z "$svc" ] && [ -z "$env" ]; then
+              echo "::group::$rel (fp-parent)"
+              helm dependency build "$dir" >/dev/null
+              helm template "$as-$fp-dev-parent" "$dir" --set "fpParent.as=$as,fpParent.fp=$fp,fpParent.env=dev" > /tmp/out.yaml
+              grep -q "kind: Application" /tmp/out.yaml
+              echo "OK $rel (fp-parent)"
+              echo "::endgroup::"
+              continue
+            fi
             values="$dir/$as-$fp-$svc-$env.yaml"
             echo "::group::$rel"
             helm dependency build "$dir" >/dev/null
