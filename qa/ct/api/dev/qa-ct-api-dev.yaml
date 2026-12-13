@@ -13,5 +13,3 @@ main:
     - name: api
       port: 8080
       ingress: true
-    - name: worker
-      port: 8080
