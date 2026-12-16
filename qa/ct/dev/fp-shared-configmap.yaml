@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: qa-ct-shared-config
-data:
-  FP_NAME: "qa-ct"
-  LOG_LEVEL: "info"
-  SHARED_ENDPOINT: "http://qa-ct-api-dev:8080"

@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ResourceQuota
-metadata:
-  name: qa-ct-quota
-spec:
-  hard:
-    pods: "20"
-    requests.cpu: "2"
-    requests.memory: 2Gi
